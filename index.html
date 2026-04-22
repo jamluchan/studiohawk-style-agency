@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Growth Agency | Award-Winning SEO, Websites & AI Search Optimization</title>
+    <style>
+        /* StudioHawk Inspired Styles - Sophisticated Agency Look */
+        :root {
+            --primary: #1a365d;
+            --primary-dark: #0f2544;
+            --accent: #2d7dd2;
+            --accent-light: #4a9ae9;
+            --success: #38b2ac;
+            --warning: #ed8936;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --gray: #718096;
+            --border: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: white;
+            font-weight: 400;
+        }
+        
+        /* Header - StudioHawk Style */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--accent);
+        }
+        
+        .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: var(--accent);
+        }
+        
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+        
+        .cta-button:hover {
+            background: white;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 125, 210, 0.2);
+        }
+        
+        /* Hero Section - StudioHawk Premium Style */
+        .hero {
+            padding: 120px 0 100px;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(45, 125, 210, 0.05) 0%, rgba(56, 178, 172, 0.05) 100%);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--success);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: var(--gray);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Services Section - Icon Grid like StudioHawk */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-light);
+        }
+        
+        .service-card:hover::before {
+            width: 8px;
+        }
+        
+        .service-icon {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+        
+        .service-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .service-price {
+            display: inline-block;
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--success);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        
+        /* AI Focus Section */
+        .ai-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(45, 125, 210, 0.2) 0%, transparent 70%);
+        }
+        
+        .ai-section .section-title {
+            color: white;
+        }
+        
+        .ai-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .ai-platform {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .ai-platform:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Process Section */
+        .process-section {
+            background: var(--light);
+            padding: 100px 0;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            border: 4px solid var(--light);
+        }
+        
+        /* Awards & Recognition */
+        .awards-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .award-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--light);
+            border-radius: 12px;
+        }
+        
+        .award-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--warning);
+        }
+        
+        /* Pricing */
+        .pricing-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .pricing-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .pricing-price {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 25px 0;
+        }
+        
+        .pricing-price span {
+            font-size: 0.5em;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .pricing-features {
+            margin: 30px 0;
+        }
+        
+        .pricing-features p {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .pricing-features p::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section .section-title {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .cta-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+        }
+        
+        .cta-button-large {
+            background: white;
+            color: var(--accent);
+            padding: 20px 50px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            display: inline-block;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .cta-button-large:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 80px 0 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8em;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1em;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🦅</span>
+                    <span>DigitalHawk</span>
+                </div>
+                <nav class="nav">
+                    <a href="#services">Services</a>
+                    <a href="#process">Process</a>
+                    <a href="#ai">AI Search</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#pricing" class="cta-button">Get Strategy Call</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    🏆 Award-Winning Digital Agency
+                </div>
+                
+                <h1>Transform Your Local Business With Complete Digital Growth</h1>
+                
+                <p class="hero-subtitle">
+                    Professional websites, Google Maps dominance, AI search engine optimization (ChatGPT, Claude, Perplexity), 
+                    and strategic SEO — engineered to deliver measurable growth for UK businesses.
+                </p>
+                
+                <a href="#pricing" class="cta-button" style="padding: 16px 40px; font-size: 1.1em;">
+                    Start Your Growth Journey
+                </a>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">247%</div>
+                        <div class="stat-label">Average Lead Increase</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">84</div>
+                        <div class="stat-label">UK Businesses Served</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">97%</div>
+                        <div class="stat-label">Client Retention</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Website Launch Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Comprehensive Digital Services</h2>
+            <p class="section-subtitle">
+                We provide integrated solutions that work together, not isolated services. 
+                Each component is engineered to amplify the others.
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3 class="service-title">Professional Website Development</h3>
+                    <p>Mobile-responsive, conversion-optimized websites built with local business psychology. Live on your domain within 24 hours.</p>
+                    <div class="service-price">From £1,500</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <h3 class="service-title">Google Maps Optimization</h3>
+                    <p>Complete Google Business Profile management, local SEO strategy, and reviews optimization to dominate local search.</p>
+                    <div class="service-price">From £300/month</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3 class="service-title">AI Search Engine Optimization</h3>
+                    <p>Strategic optimization for ChatGPT, Claude, and Perplexity. Get recommended when potential customers consult AI assistants.</p>
+                    <div class="service-price">From £250/month</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3 class="service-title">Strategic SEO & Content</h3>
+                    <p>Comprehensive SEO strategy including technical optimization, content creation, and ongoing performance analysis.</p>
+                    <div class="service-price">From £400/month</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Focus -->
+    <section id="ai" class="ai-section">
+        <div class="container">
+            <h2 class="section-title">The AI Search Revolution</h2>
+            <p class="section-subtitle">
+                ChatGPT, Claude, and Perplexity are reshaping how customers find local services. 
+                Position your business at the forefront of this transformation.
+            </p>
+            
+            <div class="ai-grid">
+                <div class="ai-platform">
+                    <div class="service-icon">💬</div>
+                    <h3 class="service-title">ChatGPT Optimization</h3>
+                    <p>Entity-rich content and structured data that positions your business as the authoritative choice in ChatGPT recommendations.</p>
+                </div>
+                
+                <div class="ai-platform">
+                    <div class="service-icon">🔷</div>
+                    <h3 class="service-title">Claude Optimization</h3>
+                    <p>Comprehensive, helpful content architecture that aligns with Claude's preference for detailed, well-sourced recommendations.</p>
+                </div>
+                
+                <div class="ai-platform">
+                    <div class="service-icon">🌀</div>
+                    <h3 class="service-title">Perplexity Optimization</h3>
+                    <p>Citation-worthy content with proper sourcing and authority signals that Perplexity references for local business queries.</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 50px; color: rgba(255, 255, 255, 0.9); font-size: 1.1em;">
+                ⚡ Competitive Advantage: Less than 5% of UK businesses are optimized for AI search. 
+                Establish dominance while competitors remain invisible to AI assistants.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="process-section">
+        <div class="container">
+            <h2 class="section-title">Our Strategic Process</h2>
+            <p class="section-subtitle">
+                Methodical, transparent, and results-driven. Every engagement follows our proven framework.
+            </p>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Discovery & Strategy</h3>
+                    <p>Comprehensive analysis of your business, competitors, and market opportunities.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Implementation</h3>
+                    <p>Strategic execution across all channels with continuous optimization.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Growth & Scale</h3>
+                    <p>Data-driven optimization and scaling based on performance metrics.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">Analysis & Reporting</h3>
+                    <p>Transparent reporting and strategic adjustments for continuous improvement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Recognition -->
+    <section class="awards-section">
+        <div class="container">
+            <h2 class="section-title">Recognition & Trust</h2>
+            <p class="section-subtitle">
+                Our commitment to excellence has been recognized by industry leaders and satisfied clients.
+            </p>
+            
+            <div class="awards-grid">
+                <div class="award-item">
+                    <div class="award-icon">🏆</div>
+                    <h3 style="margin-bottom: 10px;">UK Search Awards</h3>
+                    <p>Best Small Agency 2024</p>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-icon">⭐</div>
+                    <h3 style="margin-bottom: 10px;">4.9/5 Rating</h3>
+                    <p>Client Satisfaction Score</p>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-icon">🤝</div>
+                    <h3 style="margin-bottom: 10px;">Google Partner</h3>
+                    <p>Certified Google Agency</p>
+                </div>
+                
+                <div class="award-item">
+                    <div class="award-icon">📈</div>
+                    <h3 style="margin-bottom: 10px;">247% Growth</h3>
+                    <p>Average Client Results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">Strategic Investment Plans</h2>
+            <p class="section-subtitle">
+                Choose the level of partnership that aligns with your growth ambitions. 
+                All plans include our comprehensive four-pillar approach.
+            </p>
+            
+            <div class="pricing-grid">
+                <!-- Foundation -->
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Foundation</h3>
+                    <p>For established businesses seeking digital transformation</p>
+                    <div class="pricing-price">£2,500<span> setup</span></div>
+                    <div class="pricing-features">
+                        <p>Professional website development</p>
+                        <p>Google Maps optimization</p>
+                        <p>AI search foundation</p>
+                        <p>Monthly performance reporting</p>
+                        <p>Basic SEO implementation</p>
+                        <p>Quarterly strategy reviews</p>
+                    </div>
+                    <a href="#" class="cta-button" style="display: block; text-align: center;">Start Foundation Plan</a>
+                </div>
+                
+                <!-- Growth (Featured) -->
+                <div class="pricing-card featured">
+                    <div class="featured-badge">MOST STRATEGIC</div>
+                    <h3 class="pricing-title">Growth</h3>
+                    <p>For ambitious businesses targeting market leadership</p>
+                    <div class="pricing-price">£4,500<span> setup</span></div>
+                    <div class="pricing-features">
+                        <p>Everything in Foundation PLUS:</p>
+                        <p>Advanced AI search optimization</p>
+                        <p>Comprehensive SEO strategy</p>
+                        <p>Dedicated account director</p>
+                        <p>Competitor analysis & displacement</p>
+                        <p>Monthly strategic workshops</p>
+                        <p>Priority support & implementation</p>
+                    </div>
+                    <a href="#" class="cta-button" style="display: block; text-align: center; background: white; color: var(--accent); border-color: white;">
+                        Book Strategy Call
+                    </a>
+                </div>
+                
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Enterprise</h3>
+                    <p>For market leaders pursuing digital dominance</p>
+                    <div class="pricing-price">Custom</div>
+                    <div class="pricing-features">
+                        <p>Everything in Growth PLUS:</p>
+                        <p>Custom technology solutions</p>
+                        <p>Market domination strategy</p>
+                        <p>Multi-location management</p>
+                        <p>Executive-level reporting</p>
+                        <p>Strategic partnership</p>
+                        <p>Board-level consultation</p>
+                    </div>
+                    <a href="#" class="cta-button" style="display: block; text-align: center;">Schedule Executive Briefing</a>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 50px; color: var(--gray); font-size: 1.1em;">
+                All plans include a 90-day performance guarantee. Partner with confidence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2 class="section-title">Ready for Digital Transformation?</h2>
+            <p class="section-subtitle">
+                Schedule your complimentary strategy session with our senior team. 
+                We'll analyze your current position and outline your path to growth.
+            </p>
+            
+            <a href="#" class="cta-button-large">
+                📞 Book Your Strategy Session
+            </a>
+            
+            <p style="margin-top: 40px; color: rgba(255, 255, 255, 0.9);">
+                Limited to 3 strategy sessions per week. Next availability: Thursday.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">DigitalHawk</div>
+                    <p style="opacity: 0.8; line-height: 1.6;">
+                        Award-winning digital growth agency specializing in websites, 
+                        SEO, Google Maps, and AI search optimization for UK businesses.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; color: white;">Services</h3>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">Website Development</p>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">Google Maps Optimization</p>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">AI Search Engine Optimization</p>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">Strategic SEO & Content</p>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; color: white;">Contact</h3>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">hello@digitalhawk.co.uk</p>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">020 7123 4567</p>
+                    <p style="opacity: 0.8; margin-bottom: 10px;">London & Manchester</p>
+                    <p style="opacity: 0.8;">Mon-Fri, 9am-6pm GMT</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 DigitalHawk. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 0.85em;">
+                    This page created with OpenClaw, inspired by StudioHawk's sophisticated agency design.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.classList.contains('animated')) {
+                        statNumber.classList.add('animated');
+                        const finalNumber = parseInt(statNumber.textContent);
+                        const isPercent = statNumber.textContent.includes('%');
+                        
+                        let current = 0;
+                        const increment = finalNumber / 40;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= finalNumber) {
+                                statNumber.textContent = isPercent ? finalNumber + '%' : finalNumber;
+                                clearInterval(timer);
+                            } else {
+                                statNumber.textContent = isPercent ? Math.floor(current) + '%' : Math.floor(current);
+                            }
+                        }, 40);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.stat').forEach(stat => {
+            observer.observe(stat);
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Service card hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+                this.style.borderColor = 'var(--accent-light)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+                this.style.borderColor = 'var(--border)';
+            });
+        });
+    </script>
+</body>
+</html>
